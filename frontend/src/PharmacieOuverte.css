@@ -1,0 +1,128 @@
+/* Conteneur principal */
+.pharmacies-ouvertes-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    height: 100vh; /* occupe toute la hauteur */
+    padding: 0;
+    background: #f1f1f1;
+    overflow-y: auto;
+  }
+  
+  /* Slogan */
+  .slogan {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-top: 3rem;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.2);
+    letter-spacing: 1px;
+    padding: 20px;
+  }
+  
+  /* Titre principal */
+  h1 {
+    text-align: center;
+    margin: 2rem 0;
+    color: #27ae60;
+    font-size: 3rem;
+  }
+  
+  /* Liste des pharmacies */
+  .pharmacies-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 2rem;
+  }
+  
+  /* Carte de pharmacie */
+  .pharmacie-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    max-width: 100%;
+    cursor: pointer;
+  }
+  
+  .pharmacie-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Titre de la pharmacie */
+  .pharmacie-card h4 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: #3498db;
+    font-weight: 700;
+  }
+  
+  /* Adresse de la pharmacie */
+  .pharmacie-card p {
+    margin: 0.5rem 0;
+    color: #555;
+    font-size: 1.1rem;
+  }
+  
+  /* Horaires de la pharmacie */
+  .horaires-list {
+    margin-top: 1rem;
+    font-size: 1rem;
+    color: #2c3e50;
+  }
+  
+  .horaires-list li {
+    margin-bottom: 0.5rem;
+  }
+  
+  /* Lien vers Google Maps */
+  .maps-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    background-color: #e74c3c;
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s ease;
+    font-size: 1.1rem;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .maps-link:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px); /* effet de levée au survol */
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+  }
+  
+  .maps-link span {
+    margin-right: 8px;
+    font-size: 1.2rem;
+  }
+/* Petit bouton flèche de retour */
+.petite-fleche-retour {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    margin: 10px;
+    color: #333;
+    transition: color 0.3s ease;
+  }
+  
+  .petite-fleche-retour:hover {
+    color: #4CAF50; /* Devient vert clair au survol */
+  }
+  

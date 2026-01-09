@@ -1,0 +1,96 @@
+.pharmacies-garde-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    background: #fdfdfd;
+    padding: 0;
+    overflow-y: auto;
+  }
+  
+  .retour-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    margin: 15px;
+    color: #333;
+    transition: color 0.3s ease;
+  }
+  
+  .retour-btn:hover {
+    color: #27ae60;
+  }
+  
+  .slogan-garde {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    font-weight: bold;
+    margin-top: 1.5rem;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  
+  h1 {
+    color: #27ae60;
+    font-size: 2rem;
+    margin: 1.5rem 0;
+  }
+  
+  .spinner-garde {
+    margin-top: 3rem;
+    font-size: 1.5rem;
+    color: #888;
+  }
+  
+  .liste-pharmacies-garde {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+    width: 100%;
+    max-width: 1200px;
+  }
+  
+  .carte-pharmacie-garde {
+    background: white;
+    border-radius: 15px;
+    padding: 1.8rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .carte-pharmacie-garde:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  }
+  
+  .carte-pharmacie-garde h4 {
+    font-size: 1.5rem;
+    color: #3498db;
+    margin-bottom: 0.5rem;
+  }
+  
+  .carte-pharmacie-garde p {
+    color: #333;
+    font-size: 1rem;
+    margin: 0.3rem 0;
+  }
+  
+  .link-maps-garde {
+    display: inline-block;
+    margin-top: 1rem;
+    background: #e74c3c;
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s ease, transform 0.2s;
+  }
+  
+  .link-maps-garde:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+  }
+  

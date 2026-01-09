@@ -1,0 +1,380 @@
+/* monprofil.css */
+.profile-container {
+    max-width: 800px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+  }
+  
+  .profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #4682b4; /* Bleu pour correspondre au thème pharmaceutique */
+    color: white;
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .profile-header h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  
+  .back-button, .edit-button, .save-button {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .back-button:hover, .edit-button:hover, .save-button:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+  
+  .save-notification {
+    background-color: #4caf50;
+    color: white;
+    padding: 12px 20px;
+    margin: 10px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: fadeIn 0.3s;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .save-notification i {
+    font-size: 18px;
+  }
+  
+  .profile-content {
+    padding: 20px;
+  }
+  
+  .profile-section {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  .profile-section h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #4682b4;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .profile-section h2 i {
+    font-size: 16px;
+  }
+  
+  /* Section d'informations utilisateur */
+  .user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .profile-image-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  .profile-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  
+  .profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .profile-image i {
+    font-size: 80px;
+    color: #adb5bd;
+  }
+  
+  .image-upload-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  
+  .image-upload-overlay i {
+    font-size: 20px;
+    color: white;
+  }
+  
+  .profile-image-container h2 {
+    margin: 10px 0;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+  }
+  
+  .profile-details {
+    width: 100%;
+  }
+  
+  .info-display {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .info-item i {
+    font-size: 16px;
+    width: 20px;
+    color: #4682b4;
+  }
+  
+  /* Formulaire d'édition */
+  .edit-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  
+  @media (max-width: 576px) {
+    .edit-form {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .form-group {
+    margin-bottom: 15px;
+  }
+  
+  .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    font-size: 14px;
+  }
+  
+  .form-group input, .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+  
+  .form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: #4682b4;
+    box-shadow: 0 0 0 2px rgba(70, 130, 180, 0.2);
+  }
+  
+  /* Liste médicale */
+  .medical-list ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .medical-list li {
+    padding: 8px 12px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  
+  .editable-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .remove-item {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .add-item-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  
+  .add-item-form input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+  
+  .add-item-form button {
+    background-color: #4682b4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    width: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .empty-list {
+    color: #6c757d;
+    font-style: italic;
+  }
+  
+  /* Boutons d'action */
+  .button-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+  }
+  
+  .cancel-button, .save-button-full, .password-button, .settings-button {
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.3s;
+  }
+  
+  .cancel-button {
+    background-color: #f8f9fa;
+    color: #6c757d;
+    border: 1px solid #ced4da;
+  }
+  
+  .save-button-full {
+    background-color: #4682b4;
+    color: white;
+  }
+  
+  .password-button {
+    background-color: #f8f9fa;
+    color: #343a40;
+    border: 1px solid #ced4da;
+  }
+  
+  .settings-button {
+    background-color: #f8f9fa;
+    color: #343a40;
+    border: 1px solid #ced4da;
+  }
+  
+  .cancel-button:hover {
+    background-color: #e9ecef;
+  }
+  
+  .save-button-full:hover {
+    background-color: #3a6d99;
+  }
+  
+  .password-button:hover, .settings-button:hover {
+    background-color: #e9ecef;
+  }
+  
+  /* Mode sombre */
+  .dark-mode {
+    background-color: #222;
+    color: #e0e0e0;
+  }
+  
+  .dark-mode .profile-section {
+    background-color: #333;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  
+  .dark-mode .profile-section h2 {
+    color: #7ab5e6;
+  }
+  
+  .dark-mode .info-item i {
+    color: #7ab5e6;
+  }
+  
+  .dark-mode .form-group input, .dark-mode .form-group textarea,
+  .dark-mode .add-item-form input {
+    background-color: #444;
+    border-color: #555;
+    color: #e0e0e0;
+  }
+  
+  .dark-mode .medical-list li {
+    background-color: #444;
+  }
+  
+  .dark-mode .cancel-button, .dark-mode .password-button, .dark-mode .settings-button {
+    background-color: #444;
+    color: #e0e0e0;
+    border-color: #555;
+  }
+  
+  .dark-mode .empty-list {
+    color: #adb5bd;
+  }
+  
+  .dark-mode .profile-image {
+    background-color: #444;
+  }
+  
+  .dark-mode .profile-image i {
+    color: #777;
+  }

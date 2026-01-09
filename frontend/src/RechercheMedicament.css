@@ -1,0 +1,1066 @@
+/* Variables globales */
+:root {
+    --primary-color: #3c6e71;
+    --primary-dark: #284b63;
+    --secondary-color: #2c7da0;
+    --accent-color: #d6bd91;
+    --success-color: #2a9d8f;
+    --danger-color: #e76f51;
+    --warning-color: #f4a261;
+    --light-gray: #f5f5f5;
+    --mid-gray: #e0e0e0;
+    --dark-gray: #333333;
+    --white: #ffffff;
+    --black: #000000;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --radius: 8px;
+    --transition: all 0.3s ease;
+    --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+  
+  /* Réinitialisation et styles de base */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: var(--font-family);
+    color: var(--dark-gray);
+    background-color: #f8f9fa;
+    line-height: 1.6;
+  }
+  
+  button {
+    cursor: pointer;
+    font-family: var(--font-family);
+  }
+  
+  ul {
+    list-style: none;
+  }
+  
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  /* Layout principal */
+  .recherche-medicament-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  /* Header */
+  .pharma-header {
+    background: linear-gradient(to right, var(--primary-dark), var(--primary-color));
+    padding: 1rem 0;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  
+  .header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--white);
+  }
+  
+  .logo-icon {
+    background-color: var(--white);
+    color: var(--primary-color);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+  
+  .logo h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+  
+  .btn-retour {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.6rem 1.2rem;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+    font-weight: 500;
+  }
+  
+  .btn-retour:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+  }
+  
+  /* Main Content */
+  .recherche-container {
+    flex: 1;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  
+  .recherche-panel {
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  
+  .recherche-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  
+  .recherche-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  
+  .recherche-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  /* Search Box */
+  .search-box {
+    padding: 2rem;
+    background-color: var(--white);
+    position: relative;
+    border-bottom: 1px solid var(--mid-gray);
+  }
+  
+  .search-input-container {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .search-input {
+    width: 100%;
+    padding: 1rem 1.2rem 1rem 1.5rem;
+    border-radius: 50px;
+    border: 2px solid var(--mid-gray);
+    font-size: 1.1rem;
+    transition: var(--transition);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+  
+  .search-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(44, 125, 160, 0.15);
+  }
+  
+  .search-button {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+  }
+  
+  .search-button:hover {
+    background-color: var(--primary-dark);
+  }
+  
+  /* Suggestions dropdown */
+  .suggestions-dropdown {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 100%;
+    background-color: var(--white);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    z-index: 10;
+    overflow: hidden;
+  }
+  
+  .suggestion-item {
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  
+  .suggestion-item:hover {
+    background-color: var(--light-gray);
+    color: var(--primary-color);
+  }
+  
+  /* Filter buttons */
+  .filter-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding: 1.5rem 2rem;
+    background-color: var(--light-gray);
+    border-bottom: 1px solid var(--mid-gray);
+    justify-content: center;
+  }
+  
+  .filter-button {
+    background-color: var(--white);
+    border: 1px solid var(--mid-gray);
+    border-radius: 30px;
+    padding: 0.6rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+    font-size: 0.9rem;
+    color: var(--dark-gray);
+  }
+  
+  .filter-button:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+  }
+  
+  .filter-button.active {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+  }
+  
+  /* Results section */
+  .resultats-section {
+    padding: 2rem;
+  }
+  
+  .resultats-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--mid-gray);
+  }
+  
+  .resultats-header h2 {
+    font-weight: 600;
+    color: var(--primary-dark);
+  }
+  
+  .resultats-count {
+    background-color: var(--light-gray);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: var(--primary-dark);
+    font-weight: 500;
+  }
+  
+  /* Loading */
+  .loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 0;
+    gap: 1rem;
+  }
+  
+  .loader {
+    border: 4px solid var(--light-gray);
+    border-radius: 50%;
+    border-top: 4px solid var(--primary-color);
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  /* No results */
+  .no-results {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 0;
+    text-align: center;
+  }
+  
+  .no-results-icon {
+    font-size: 3rem;
+    color: var(--mid-gray);
+    margin-bottom: 1.5rem;
+  }
+  
+  .no-results h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--dark-gray);
+  }
+  
+  .no-results p {
+    margin-bottom: 2rem;
+    color: #777;
+  }
+  
+  .btn-reset-search {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 500;
+    transition: var(--transition);
+  }
+  
+  .btn-reset-search:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+  }
+  
+  /* Medicament grid */
+  .medicaments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .medicament-card {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    transition: var(--transition);
+    cursor: pointer;
+    border: 1px solid var(--mid-gray);
+  }
+  
+  .medicament-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  }
+  
+  .medicament-image {
+    position: relative;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--light-gray);
+    overflow: hidden;
+  }
+  
+  .medicament-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  
+  .badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  
+  .badge.disponible {
+    background-color: rgba(42, 157, 143, 0.15);
+    color: var(--success-color);
+  }
+  
+  .badge.indisponible {
+    background-color: rgba(231, 111, 81, 0.15);
+    color: var(--danger-color);
+  }
+  
+  .medicament-info {
+    padding: 1.2rem;
+  }
+  
+  .medicament-nom {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: var(--primary-dark);
+  }
+  
+  .medicament-dci {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.8rem;
+  }
+  
+  .medicament-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .medicament-classe, .medicament-prescription {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background-color: var(--light-gray);
+  }
+  
+  .medicament-prescription.avec {
+    background-color: rgba(244, 162, 97, 0.15);
+    color: var(--warning-color);
+  }
+  
+  .medicament-prescription.sans {
+    background-color: rgba(42, 157, 143, 0.15);
+    color: var(--success-color);
+  }
+  
+  .medicament-actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+  
+  .btn-details, .btn-pharmacies {
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    transition: var(--transition);
+    border: none;
+    flex: 1;
+  }
+  
+  .btn-details {
+    background-color: var(--light-gray);
+    color: var(--primary-dark);
+  }
+  
+  .btn-pharmacies {
+    background-color: var(--primary-color);
+    color: var(--white);
+  }
+  
+  .btn-details:hover {
+    background-color: var(--mid-gray);
+  }
+  
+  .btn-pharmacies:hover {
+    background-color: var(--primary-dark);
+  }
+  
+  /* Modal */
+  .medicament-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+  }
+  
+  .medicament-modal {
+    background-color: var(--white);
+    border-radius: 12px;
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: modalFadeIn 0.3s ease-out;
+  }
+  
+  @keyframes modalFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(0, 0, 0, 0.1);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 1.2rem;
+    transition: var(--transition);
+    z-index: 10;
+  }
+  
+  .modal-close:hover {
+    background: rgba(0, 0, 0, 0.2);
+    transform: rotate(90deg);
+  }
+  
+  .modal-content {
+    padding: 0;
+  }
+  
+  .modal-header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+    padding: 2rem;
+    color: var(--white);
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    border-radius: 12px 12px 0 0;
+  }
+  
+  .modal-image {
+    width: 120px;
+    height: 120px;
+    background-color: var(--white);
+    padding: 0.5rem;
+    border-radius: 8px;
+    object-fit: contain;
+  }
+  
+  .modal-title {
+    flex: 1;
+  }
+  
+  .modal-title h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+  }
+  
+  .modal-dci {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 1rem;
+  }
+  
+  .modal-badges {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+  
+  .modal-badge {
+    padding: 0.4rem 1rem;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  
+  .modal-badge.disponible {
+    background-color: var(--success-color);
+  }
+  
+  .modal-badge.indisponible {
+    background-color: var(--danger-color);
+  }
+  
+  .modal-badge.prescription {
+    background-color: var(--warning-color);
+    color: var(--dark-gray);
+  }
+  
+  .modal-badge.sans-prescription {
+    background-color: var(--accent-color);
+    color: var(--dark-gray);
+  }
+  
+  .modal-body {
+    padding: 2rem;
+  }
+  
+  .detail-section {
+    margin-bottom: 2rem;
+  }
+  
+  .detail-section h3 {
+    color: var(--primary-dark);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+  }
+  
+  .detail-section h3:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background-color: var(--primary-color);
+  }
+  
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  
+  .detail-label {
+    font-size: 0.85rem;
+    color: #777;
+  }
+  
+  .detail-value {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  
+  .detail-description {
+    line-height: 1.7;
+    color: #444;
+  }
+  
+  .modal-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  
+  .btn-find-pharmacy, .btn-reserve {
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--radius);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+    border: none;
+    flex: 1;
+    justify-content: center;
+  }
+  
+  .btn-find-pharmacy {
+    background-color: var(--secondary-color);
+    color: var(--white);
+  }
+  
+  .btn-reserve {
+    background-color: var(--success-color);
+    color: var(--white);
+  }
+  
+  .btn-find-pharmacy:hover, .btn-reserve:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Footer */
+  .pharma-footer {
+    background-color: var(--primary-dark);
+    color: var(--white);
+    padding: 3rem 0 1rem;
+    margin-top: 2rem;
+  }
+  
+  .footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  
+  .footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 2rem;
+  }
+  
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .footer-logo-icon {
+    background-color: var(--white);
+    color: var(--primary-dark);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+  
+  .footer-logo h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+  
+  .footer-tagline {
+    font-style: italic;
+    opacity: 0.8;
+  }
+  
+  .footer-middle {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .footer-column h3 {
+    margin-bottom: 1.2rem;
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    position: relative;
+    padding-bottom: 0.5rem;
+  }
+  
+  .footer-column h3:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background-color: var(--accent-color);
+  }
+  
+  .footer-column ul li {
+    margin-bottom: 0.8rem;
+  }
+  
+  .footer-column ul li a {
+    opacity: 0.8;
+    transition: var(--transition);
+  }
+  
+  .footer-column ul li a:hover {
+    opacity: 1;
+    color: var(--accent-color);
+  }
+  
+  .contact-info li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .social-icons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  
+  .social-icons a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+  }
+  
+  .social-icons a:hover {
+    background-color: var(--accent-color);
+    color: var(--primary-dark);
+    transform: translateY(-3px);
+  }
+  
+  .footer-bottom {
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.9rem;
+    opacity: 0.7;
+  }
+  
+  .footer-hours {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .recherche-title {
+      font-size: 1.8rem;
+    }
+    
+    .recherche-subtitle {
+      font-size: 1rem;
+    }
+    
+    .medicaments-grid {
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+    
+    .footer-top, .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    
+    .modal-header {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .modal-image {
+      margin: 0 auto;
+    }
+    
+    .modal-badges {
+      justify-content: center;
+    }
+    
+    .filter-buttons {
+      justify-content: flex-start;
+      padding: 1rem;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .header-container, .footer-container {
+      padding: 0 1rem;
+    }
+    
+    .recherche-container {
+      padding: 1rem;
+    }
+    
+    .recherche-header {
+      padding: 1.5rem 1rem;
+    }
+    
+    .search-box, .filter-buttons, .resultats-section {
+      padding: 1rem;
+    }
+    
+    .search-input {
+      font-size: 1rem;
+      padding: 0.8rem 1rem 0.8rem 1.2rem;
+    }
+    
+    .medicaments-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+      padding: 0;
+    }
+    
+    .modal-header, .modal-body {
+      padding: 1.5rem 1rem;
+    }
+    
+    .modal-actions {
+      flex-direction: column;
+    }
+  }
+  
+  /* Enhanced styling for the plain list view that appears at the bottom */
+  .resultats-liste {
+    margin-top: 2rem;
+    border-top: 1px solid var(--mid-gray);
+    padding-top: 2rem;
+  }
+  
+  .medicament-carte {
+    display: flex;
+    background-color: var(--white);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: var(--transition);
+    cursor: pointer;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  
+  .medicament-carte:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  }
+  
+  .medicament-carte img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    background-color: var(--light-gray);
+    padding: 0.5rem;
+    border-radius: var(--radius);
+  }
+  
+  .medicament-carte .medicament-info {
+    flex: 1;
+    padding: 0;
+  }
+  
+  .medicament-carte h3 {
+    margin-bottom: 0.3rem;
+    color: var(--primary-dark);
+  }
+  
+  .medicament-carte p {
+    margin-bottom: 0.3rem;
+    font-size: 0.95rem;
+  }
+  
+  .medicament-carte .badge {
+    position: static;
+    display: inline-block;
+    margin-top: 0.5rem;
+  }
+  
+  /* Style for modal in the plain list view */
+  .modal-details {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+  }
+  
+  .modal-details .modal-content {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  }
+  
+  .modal-details .close-button {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(0, 0, 0, 0.1);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: var(--transition);
+  }
+  
+  .modal-details .close-button:hover {
+    background: rgba(0, 0, 0, 0.2);
+    transform: rotate(90deg);
+  }
+  
+  .modal-details h2 {
+    color: var(--primary-dark);
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+  }
+  
+  .modal-details img {
+    max-width: 150px;
+    display: block;
+    margin: 0 auto 1.5rem;
+    border-radius: var(--radius);
+    padding: 0.5rem;
+    background-color: var(--light-gray);
+  }
+  
+  .modal-details p {
+    margin-bottom: 0.8rem;
+    line-height: 1.5;
+  }
+  
+  .modal-details strong {
+    color: var(--primary-dark);
+  }
+  
+  /* Animation for elements */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .medicament-card, .medicament-carte {
+    animation: fadeIn 0.3s ease-out;
+  }

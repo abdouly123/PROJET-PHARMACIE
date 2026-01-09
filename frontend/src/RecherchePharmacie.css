@@ -1,0 +1,56 @@
+/* src/pages/RecherchePharmacie.css */
+
+.recherche-pharmacie-container {
+    padding: 20px;
+    text-align: center;
+  }
+  
+  .recherche-pharmacie-container h2 {
+    font-size: 28px;
+  }
+  
+  .recherche-pharmacie-container form {
+    margin: 20px 0;
+  }
+  
+  .recherche-pharmacie-container input {
+    padding: 8px;
+    font-size: 16px;
+    margin-right: 10px;
+    width: 300px;
+  }
+  
+  .recherche-pharmacie-container button {
+    padding: 10px 15px;
+    font-size: 16px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .recherche-pharmacie-container button:disabled {
+    background-color: #ddd;
+    cursor: not-allowed;
+  }
+  
+  .pharmacies-list {
+    margin-top: 20px;
+  }
+  
+  .pharmacie-item {
+    background-color: #f4f4f4;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 10px 0;
+  }
+  
+  .pharmacie-item h3 {
+    font-size: 22px;
+  }
+  
+  .error-message {
+    color: red;
+    margin-top: 10px;
+  }
+  
